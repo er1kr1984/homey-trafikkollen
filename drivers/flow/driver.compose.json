@@ -1,0 +1,29 @@
+{
+  "name": {
+    "en": "Traffic flow",
+    "sv": "Trafikflöde"
+  },
+  "class": "sensor",
+  "capabilities": [
+    "flow_speed",
+    "flow_rate",
+    "flow_slowest",
+    "alarm_congestion"
+  ],
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "cloud"
+  ],
+  "images": {
+    "small": "/drivers/flow/assets/images/small.png",
+    "large": "/drivers/flow/assets/images/large.png",
+    "xlarge": "/drivers/flow/assets/images/xlarge.png"
+  },
+  "pair": [
+    {
+      "id": "pick"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "title": {
+    "en": "There !{{is|is no}} congestion",
+    "sv": "Det !{{är|är inte}} kö"
+  },
+  "hint": {
+    "en": "Checks the device's Congestion alarm right now. Example: At 07:00, if there is congestion on the E4 → send a push \"Leave early or take the train\".",
+    "sv": "Kollar enhetens Kö-larm just nu. Exempel: Klockan 07:00, om det är kö på E4 → skicka en push \"Åk tidigare eller ta tåget\"."
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=flow"
+    }
+  ]
+}

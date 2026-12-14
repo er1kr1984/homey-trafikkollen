@@ -1,0 +1,17 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Traffic flow",
+    "sv": "Trafikflöde"
+  },
+  "units": {
+    "en": "vehicles/h",
+    "sv": "fordon/h"
+  },
+  "decimals": 0,
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": true,
+  "icon": "/assets/capabilities/cars.svg"
+}

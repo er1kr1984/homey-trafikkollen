@@ -1,0 +1,46 @@
+{
+  "title": {
+    "en": "Average speed changed",
+    "sv": "Medelhastigheten ändrades"
+  },
+  "hint": {
+    "en": "Runs at each update when the average speed is different from before (about every 2 minutes on a busy road). Example: When the speed changes → set a variable, or show the speed on an LED display.",
+    "sv": "Körs vid varje uppdatering när medelhastigheten är en annan än förut (ungefär varannan minut på en trafikerad väg). Exempel: När hastigheten ändras → sätt en variabel, eller visa hastigheten på en LED-skärm."
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=flow"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "speed",
+      "type": "number",
+      "title": {
+        "en": "Speed (km/h)",
+        "sv": "Hastighet (km/h)"
+      },
+      "example": 87
+    },
+    {
+      "name": "slowest",
+      "type": "number",
+      "title": {
+        "en": "Slowest lane (km/h)",
+        "sv": "Långsammaste körfält (km/h)"
+      },
+      "example": 74
+    },
+    {
+      "name": "flow",
+      "type": "number",
+      "title": {
+        "en": "Vehicles/h",
+        "sv": "Fordon/h"
+      },
+      "example": 3120
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+<style>
+  .tk-row { display: flex; gap: 8px; margin-bottom: 8px; }
+  .tk-row input { flex: 1; }
+  .tk-list { list-style: none; padding: 0; margin: 8px 0 0; }
+  .tk-list li { padding: 10px 4px; border-bottom: 1px solid rgba(128,128,128,.25); cursor: pointer; }
+  .tk-list li:hover { background: rgba(128,128,128,.1); }
+  .tk-list li.tk-on { background: rgba(11,83,148,.14); }
+  .tk-sub { font-size: 12px; opacity: .7; margin-top: 2px; }
+  .tk-msg { margin: 10px 0; opacity: .8; font-size: 14px; }
+  .tk-warn { padding: 8px; border-radius: 6px; background: rgba(255,170,0,.15); margin-bottom: 12px; }
+  .tk-map { font-size: 12px; margin-left: 6px; text-decoration: underline; cursor: pointer; opacity: .85; }
+  .tk-field { margin: 14px 0; }
+  .tk-field label { display: block; margin-bottom: 4px; font-weight: 500; }
+  .tk-hint { font-size: 12px; opacity: .7; margin-top: 6px; }
+  #tk-step2 { display: none; }
+</style>
+
+<header class="homey-header">
+  <h1 class="homey-title" id="tk-title" data-i18n="flowSensor.pickTitle"></h1>
+  <p class="homey-subtitle" id="tk-sub" data-i18n="flowSensor.pickSub"></p>
+</header>
+
+<div id="tk-step1">
+  <div class="tk-warn" id="tk-warn" style="display:none" data-i18n="flowSensor.noKey"></div>
+  <div class="tk-row">
+    <input class="homey-form-input" id="tk-q" type="search" autocomplete="off" data-i18n-ph="flowSensor.searchPh" />
+    <button class="homey-button-secondary-shadow" id="tk-go" data-i18n="common.search"></button>
+  </div>
+  <button class="homey-button-transparent" id="tk-home" data-i18n="flowSensor.nearHome"></button>
+  <div class="tk-msg" id="tk-msg"></div>
+  <ul class="tk-list" id="tk-list"></ul>
+</div>
+
+<div id="tk-step2">
+  <div class="tk-msg" data-i18n="flowSensor.whichLanes"></div>
+  <ul class="tk-list" id="tk-lanes"></ul>
+  <div class="tk-hint" data-i18n="flowSensor.sideHint"></div>
+  <div class="tk-field">
+    <label for="tk-name" data-i18n="flowSensor.name"></label>
+    <input class="homey-form-input" id="tk-name" type="text" />
+  </div>
+  <button class="homey-button-primary-full" id="tk-add" data-i18n="flowSensor.add"></button>
+  <button class="homey-button-transparent" id="tk-back" style="margin-top:8px" data-i18n="flowSensor.back"></button>
+</div>
+
+<script type="application/javascript">
+  const T = (k, v) => String(Homey.__(k)).replace(/{{\s*(\w+)\s*}}/g, (_, n) => (v && v[n] != null ? v[n] : ''));
+  document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = Homey.__(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-ph]').forEach((el) => { el.placeholder = Homey.__(el.dataset.i18nPh); });
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let home = null; let sites = []; let site = null; let choice = null;
+
+  const kmh = (v) => (v == null ? '–' : `${v} km/h`);
+  const laneRange = (c) => {
+    const n = c.lanes.map((l) => l.lane).filter((x) => x != null);
+    if (!n.length) return T(c.lanes.length === 1 ? 'flowSensor.oneLane' : 'flowSensor.lanes', { n: c.lanes.length });
+    return n.length === 1 ? T('flowSensor.laneN', { n: n[0] }) : T('flowSensor.laneRange', { a: Math.min(...n), b: Math.max(...n) });
+  };
+  // a name for each carriageway: Trafikverket's direction when it has one, otherwise A, B, C …
+  function label(s, c) {
+    if (c.known) return T(`flowSensor.dir.${c.side}`);
+    const unnamed = s.carriageways.filter((x) => !x.known);
+    return T('flowSensor.carriageway', { x: String.fromCharCode(65 + unnamed.indexOf(c)) });
+  }
+  const siteName = (s) => s.name || T('flowSensor.sensor');
+  const mapUrl = (p) => `https://www.openstreetmap.org/?mlat=${p.lat}&mlon=${p.lon}#map=18/${p.lat}/${p.lon}`;
+  function openMap(p) {
+    const url = mapUrl(p);
+    if (typeof Homey.openURL === 'function') Homey.openURL(url); else window.open(url, '_blank');
+  }
+
+  async function search(where, title) {
+    $('tk-msg').textContent = T('common.searching'); $('tk-list').innerHTML = '';
+    try {
+      const r = await Homey.emit('sites', where);
+      sites = r.sites;
+      if (!sites.length) { $('tk-msg').textContent = T('flowSensor.noneFound'); return; }
+      $('tk-msg').textContent = r.km > 10 ? T('flowSensor.widened', { km: r.km }) : (title || '');
+      $('tk-list').innerHTML = sites.map((s, i) => `<li data-i="${i}"><div>${esc(siteName(s))}</div>
+        <div class="tk-sub">${s.km != null ? `${esc(T('flowSensor.km', { km: s.km }))} · ` : ''}${s.carriageways.map((c) => `${esc(label(s, c))} ${esc(kmh(c.speed))}`).join(' · ')}</div></li>`).join('');
+      $('tk-list').querySelectorAll('li').forEach((li) => li.addEventListener('click', () => pick(sites[+li.dataset.i])));
+    } catch (e) { $('tk-msg').textContent = e.message || String(e); }
+  }
+
+  async function searchPlace() {
+    const q = $('tk-q').value.trim();
+    if (!q) return;
+    $('tk-msg').textContent = T('common.searching'); $('tk-list').innerHTML = '';
+    try {
+      const places = await Homey.emit('geocode', q);
+      if (!places.length) { $('tk-msg').textContent = T('flowSensor.noPlace'); return; }
+      await search({ lat: places[0].lat, lon: places[0].lon }, T('flowSensor.near', { name: places[0].name }));
+    } catch (e) { $('tk-msg').textContent = e.message || String(e); }
+  }
+
+  function pick(s) {
+    site = s;
+    $('tk-step1').style.display = 'none'; $('tk-step2').style.display = 'block';
+    $('tk-title').textContent = siteName(s);
+    $('tk-sub').textContent = s.km != null ? T('flowSensor.km', { km: s.km }) : '';
+    const all = { all: true, siteIds: s.carriageways.flatMap((c) => c.siteIds), lat: s.lat, lon: s.lon, label: T('flowSensor.allLanes') };
+    const opts = [];
+    if (s.carriageways.length > 1) {
+      const lanes = s.carriageways.reduce((n, c) => n + c.lanes.length, 0);
+      opts.push({ ...all, line: `${T('flowSensor.allLanes')}`, sub: T('flowSensor.lanes', { n: lanes }) });
+    }
+    for (const c of s.carriageways) {
+      const flow = c.lanes.reduce((n, l) => n + l.flow, 0);
+      opts.push({ siteIds: c.siteIds, lat: c.lat, lon: c.lon, label: label(s, c), line: label(s, c),
+        sub: `${laneRange(c)} · ${T('flowSensor.now', { speed: kmh(c.speed), flow })}`, map: true });
+    }
+    $('tk-lanes').innerHTML = opts.map((o, i) => `<li data-i="${i}"><div>${esc(o.line)}${o.map ? ` <span class="tk-map" data-m="${i}">${esc(T('flowSensor.map'))}</span>` : ''}</div>
+      <div class="tk-sub">${esc(o.sub)}</div></li>`).join('');
+    const choose = (i) => {
+      choice = opts[i];
+      $('tk-lanes').querySelectorAll('li').forEach((li) => li.classList.toggle('tk-on', +li.dataset.i === i));
+      $('tk-name').value = choice.all || s.carriageways.length === 1 ? siteName(s) : `${siteName(s)} (${choice.label})`;
+    };
+    $('tk-lanes').querySelectorAll('li').forEach((li) => li.addEventListener('click', () => choose(+li.dataset.i)));
+    $('tk-lanes').querySelectorAll('.tk-map').forEach((a) => a.addEventListener('click', (ev) => { ev.stopPropagation(); openMap(opts[+a.dataset.m]); }));
+    choose(0);
+  }
+
+  $('tk-back').addEventListener('click', () => {
+    $('tk-step2').style.display = 'none'; $('tk-step1').style.display = 'block';
+    $('tk-title').textContent = T('flowSensor.pickTitle'); $('tk-sub').textContent = T('flowSensor.pickSub');
+  });
+  $('tk-add').addEventListener('click', async () => {
+    if (!choice) return;
+    try {
+      const device = await Homey.emit('create', { name: $('tk-name').value, siteIds: choice.siteIds, lat: choice.lat, lon: choice.lon, label: choice.label });
+      await Homey.createDevice(device);
+      Homey.done();
+    } catch (e) { Homey.alert(e.message || String(e)); }
+  });
+  $('tk-go').addEventListener('click', searchPlace);
+  $('tk-q').addEventListener('keydown', (e) => { if (e.key === 'Enter') searchPlace(); });
+  $('tk-home').addEventListener('click', () => (home ? search(home, T('flowSensor.nearHomeTitle')) : ($('tk-msg').textContent = T('flowSensor.noHome'))));
+
+  Homey.emit('start').then((d) => {
+    home = d.home;
+    if (!d.hasKey) { $('tk-warn').style.display = 'block'; return; }
+    if (home) search(home, T('flowSensor.nearHomeTitle'));
+  }).catch((e) => { $('tk-msg').textContent = e.message || String(e); });
+</script>

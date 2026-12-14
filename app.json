@@ -1,7 +1,7 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
   "id": "com.erikrichardson.trafik",
-  "version": "1.2.3",
+  "version": "1.3.0",
   "compatibility": ">=12.1.0",
   "runtime": "nodejs",
   "sdk": 3,
@@ -26,6 +26,7 @@
       "bus",
       "commute",
       "commuter train",
+      "congestion",
       "departures",
       "engine heater",
       "ferry",
@@ -37,6 +38,7 @@
       "sl",
       "subway",
       "sweden",
+      "traffic flow",
       "trafik",
       "trafiklab",
       "trafikverket",
@@ -46,6 +48,7 @@
     ],
     "sv": [
       "avgångar",
+      "bilkö",
       "buss",
       "färja",
       "kollektivtrafik",
@@ -57,6 +60,7 @@
       "sl",
       "spårvagn",
       "trafik",
+      "trafikflöde",
       "trafiklab",
       "trafikverket",
       "tunnelbana",
@@ -468,6 +472,100 @@
       },
       {
         "title": {
+          "en": "Congestion cleared",
+          "sv": "Kön släppte"
+        },
+        "hint": {
+          "en": "Runs when traffic is moving again: the speed has stayed 5 km/h above your congestion limit for the time set in the device settings. Example: When the congestion clears → send a push \"The E4 is moving again\".",
+          "sv": "Körs när trafiken rullar igen: hastigheten har legat 5 km/h över din kögräns så länge som du har ställt in i enhetens inställningar. Exempel: När kön släpper → skicka en push \"Nu rullar det på E4 igen\"."
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=flow"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "speed",
+            "type": "number",
+            "title": {
+              "en": "Speed (km/h)",
+              "sv": "Hastighet (km/h)"
+            },
+            "example": 78
+          },
+          {
+            "name": "minutes",
+            "type": "number",
+            "title": {
+              "en": "Congestion lasted (min)",
+              "sv": "Kön varade (min)"
+            },
+            "example": 25
+          },
+          {
+            "name": "text",
+            "type": "string",
+            "title": {
+              "en": "Message",
+              "sv": "Meddelande"
+            },
+            "example": "Traffic moving again at E4 Kista: 78 km/h after 25 min"
+          }
+        ],
+        "id": "congestion_ended"
+      },
+      {
+        "title": {
+          "en": "Congestion started",
+          "sv": "Kö uppstod"
+        },
+        "hint": {
+          "en": "Runs when the average speed has stayed below your congestion limit for the time set in the device settings. Example: When congestion starts on the E4 → send a push \"Queue on the E4, take the train\".",
+          "sv": "Körs när medelhastigheten har legat under din kögräns så länge som du har ställt in i enhetens inställningar. Exempel: När det blir kö på E4 → skicka en push \"Kö på E4, ta tåget\"."
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=flow"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "speed",
+            "type": "number",
+            "title": {
+              "en": "Speed (km/h)",
+              "sv": "Hastighet (km/h)"
+            },
+            "example": 32
+          },
+          {
+            "name": "flow",
+            "type": "number",
+            "title": {
+              "en": "Vehicles/h",
+              "sv": "Fordon/h"
+            },
+            "example": 1800
+          },
+          {
+            "name": "text",
+            "type": "string",
+            "title": {
+              "en": "Message",
+              "sv": "Meddelande"
+            },
+            "example": "Congestion at E4 Kista: 32 km/h"
+          }
+        ],
+        "id": "congestion_started"
+      },
+      {
+        "title": {
           "en": "A departure is cancelled",
           "sv": "En avgång ställs in"
         },
@@ -839,6 +937,53 @@
           }
         ],
         "id": "departure_in"
+      },
+      {
+        "title": {
+          "en": "Average speed changed",
+          "sv": "Medelhastigheten ändrades"
+        },
+        "hint": {
+          "en": "Runs at each update when the average speed is different from before (about every 2 minutes on a busy road). Example: When the speed changes → set a variable, or show the speed on an LED display.",
+          "sv": "Körs vid varje uppdatering när medelhastigheten är en annan än förut (ungefär varannan minut på en trafikerad väg). Exempel: När hastigheten ändras → sätt en variabel, eller visa hastigheten på en LED-skärm."
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=flow"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "speed",
+            "type": "number",
+            "title": {
+              "en": "Speed (km/h)",
+              "sv": "Hastighet (km/h)"
+            },
+            "example": 87
+          },
+          {
+            "name": "slowest",
+            "type": "number",
+            "title": {
+              "en": "Slowest lane (km/h)",
+              "sv": "Långsammaste körfält (km/h)"
+            },
+            "example": 74
+          },
+          {
+            "name": "flow",
+            "type": "number",
+            "title": {
+              "en": "Vehicles/h",
+              "sv": "Fordon/h"
+            },
+            "example": 3120
+          }
+        ],
+        "id": "flow_speed_changed"
       },
       {
         "title": {
@@ -1340,6 +1485,57 @@
       },
       {
         "title": {
+          "en": "There !{{is|is no}} congestion",
+          "sv": "Det !{{är|är inte}} kö"
+        },
+        "hint": {
+          "en": "Checks the device's Congestion alarm right now. Example: At 07:00, if there is congestion on the E4 → send a push \"Leave early or take the train\".",
+          "sv": "Kollar enhetens Kö-larm just nu. Exempel: Klockan 07:00, om det är kö på E4 → skicka en push \"Åk tidigare eller ta tåget\"."
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=flow"
+          }
+        ],
+        "id": "flow_is_congested"
+      },
+      {
+        "title": {
+          "en": "Average speed !{{is|is not}} below …",
+          "sv": "Medelhastigheten !{{är|är inte}} under …"
+        },
+        "titleFormatted": {
+          "en": "Average speed !{{is|is not}} below [[speed]] km/h",
+          "sv": "Medelhastigheten !{{är|är inte}} under [[speed]] km/h"
+        },
+        "hint": {
+          "en": "Compares the latest average speed with a number you choose. False when no vehicles were measured (for example at night). Example: if the speed is below 40 km/h → turn the hallway light red.",
+          "sv": "Jämför den senaste medelhastigheten med ett tal du väljer. Falskt när inga fordon har mätts (till exempel på natten). Exempel: om hastigheten är under 40 km/h → gör hallampan röd."
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=flow"
+          },
+          {
+            "name": "speed",
+            "type": "number",
+            "min": 0,
+            "max": 200,
+            "step": 1,
+            "placeholder": {
+              "en": "km/h",
+              "sv": "km/h"
+            }
+          }
+        ],
+        "id": "flow_speed_below"
+      },
+      {
+        "title": {
           "en": "Next departure !{{is|is not}} delayed by at least ... min",
           "sv": "Nästa avgång !{{är|är inte}} försenad minst ... min"
         },
@@ -1760,7 +1956,7 @@
           {
             "name": "device",
             "type": "device",
-            "filter": "driver_id=departures|road|ferry"
+            "filter": "driver_id=departures|road|ferry|flow"
           }
         ],
         "id": "refresh"
@@ -2380,6 +2576,126 @@
     },
     {
       "name": {
+        "en": "Traffic flow",
+        "sv": "Trafikflöde"
+      },
+      "class": "sensor",
+      "capabilities": [
+        "flow_speed",
+        "flow_rate",
+        "flow_slowest",
+        "alarm_congestion"
+      ],
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "cloud"
+      ],
+      "images": {
+        "small": "/drivers/flow/assets/images/small.png",
+        "large": "/drivers/flow/assets/images/large.png",
+        "xlarge": "/drivers/flow/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "pick"
+        }
+      ],
+      "id": "flow",
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "Congestion",
+            "sv": "Kö"
+          },
+          "children": [
+            {
+              "id": "congestion_below",
+              "type": "number",
+              "label": {
+                "en": "Congestion below",
+                "sv": "Kö under"
+              },
+              "value": 50,
+              "min": 5,
+              "max": 150,
+              "units": {
+                "en": "km/h",
+                "sv": "km/h"
+              },
+              "hint": {
+                "en": "Congestion turns on when the average speed stays below this. Pick about half the speed limit: 50 km/h suits a 100 km/h motorway, 25 km/h a 50 km/h city road.",
+                "sv": "Kö slås på när medelhastigheten ligger under detta. Välj ungefär halva hastighetsgränsen: 50 km/h passar en motorväg med 100 km/h, 25 km/h en stadsgata med 50 km/h."
+              }
+            },
+            {
+              "id": "congestion_minutes",
+              "type": "number",
+              "label": {
+                "en": "For at least",
+                "sv": "I minst"
+              },
+              "value": 3,
+              "min": 1,
+              "max": 30,
+              "units": {
+                "en": "min",
+                "sv": "min"
+              },
+              "hint": {
+                "en": "How long the speed must stay low before Congestion turns on, and back up again (5 km/h above the limit) before it turns off. Stops a single slow truck from setting it off.",
+                "sv": "Hur länge hastigheten måste vara låg innan Kö slås på, och åter högre (5 km/h över gränsen) innan den slås av. Gör att en enstaka långsam lastbil inte räknas som kö."
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Sensor",
+            "sv": "Givare"
+          },
+          "children": [
+            {
+              "id": "poll_minutes",
+              "type": "number",
+              "label": {
+                "en": "Update every",
+                "sv": "Uppdatera var"
+              },
+              "value": 2,
+              "min": 1,
+              "max": 30,
+              "units": {
+                "en": "min",
+                "sv": "min"
+              },
+              "hint": {
+                "en": "Trafikverket measures every minute. Uses the Trafikverket key, which has no tight limit.",
+                "sv": "Trafikverket mäter varje minut. Använder Trafikverket-nyckeln, som inte har någon snäv gräns."
+              }
+            },
+            {
+              "id": "sensor_info",
+              "type": "label",
+              "label": {
+                "en": "Measuring",
+                "sv": "Mäter"
+              },
+              "value": "–",
+              "hint": {
+                "en": "The lanes this device follows. To follow other lanes, add a new Traffic flow device.",
+                "sv": "Körfälten den här enheten följer. Vill du följa andra körfält lägger du till en ny Trafikflöde-enhet."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": {
         "en": "Road traffic",
         "sv": "Vägtrafik"
       },
@@ -2944,6 +3260,26 @@
     }
   },
   "capabilities": {
+    "alarm_congestion": {
+      "type": "boolean",
+      "title": {
+        "en": "Congestion",
+        "sv": "Kö"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/warning.svg",
+      "insights": true,
+      "insightsTitleTrue": {
+        "en": "Congestion",
+        "sv": "Kö"
+      },
+      "insightsTitleFalse": {
+        "en": "Moving",
+        "sv": "Rullar"
+      }
+    },
     "alarm_dep_problem": {
       "type": "boolean",
       "title": {
@@ -3053,6 +3389,57 @@
       "setable": false,
       "uiComponent": "sensor",
       "icon": "/assets/capabilities/list.svg"
+    },
+    "flow_rate": {
+      "type": "number",
+      "title": {
+        "en": "Traffic flow",
+        "sv": "Trafikflöde"
+      },
+      "units": {
+        "en": "vehicles/h",
+        "sv": "fordon/h"
+      },
+      "decimals": 0,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "icon": "/assets/capabilities/cars.svg"
+    },
+    "flow_slowest": {
+      "type": "number",
+      "title": {
+        "en": "Slowest lane",
+        "sv": "Långsammaste körfält"
+      },
+      "units": {
+        "en": "km/h",
+        "sv": "km/h"
+      },
+      "decimals": 0,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "icon": "/assets/capabilities/speed.svg"
+    },
+    "flow_speed": {
+      "type": "number",
+      "title": {
+        "en": "Average speed",
+        "sv": "Medelhastighet"
+      },
+      "units": {
+        "en": "km/h",
+        "sv": "km/h"
+      },
+      "decimals": 0,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "icon": "/assets/capabilities/speed.svg"
     },
     "road_condition": {
       "type": "string",

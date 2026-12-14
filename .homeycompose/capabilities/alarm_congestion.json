@@ -1,0 +1,20 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Congestion",
+    "sv": "Kö"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/warning.svg",
+  "insights": true,
+  "insightsTitleTrue": {
+    "en": "Congestion",
+    "sv": "Kö"
+  },
+  "insightsTitleFalse": {
+    "en": "Moving",
+    "sv": "Rullar"
+  }
+}

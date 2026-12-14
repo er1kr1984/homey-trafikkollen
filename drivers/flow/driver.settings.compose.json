@@ -1,0 +1,90 @@
+[
+  {
+    "type": "group",
+    "label": {
+      "en": "Congestion",
+      "sv": "Kö"
+    },
+    "children": [
+      {
+        "id": "congestion_below",
+        "type": "number",
+        "label": {
+          "en": "Congestion below",
+          "sv": "Kö under"
+        },
+        "value": 50,
+        "min": 5,
+        "max": 150,
+        "units": {
+          "en": "km/h",
+          "sv": "km/h"
+        },
+        "hint": {
+          "en": "Congestion turns on when the average speed stays below this. Pick about half the speed limit: 50 km/h suits a 100 km/h motorway, 25 km/h a 50 km/h city road.",
+          "sv": "Kö slås på när medelhastigheten ligger under detta. Välj ungefär halva hastighetsgränsen: 50 km/h passar en motorväg med 100 km/h, 25 km/h en stadsgata med 50 km/h."
+        }
+      },
+      {
+        "id": "congestion_minutes",
+        "type": "number",
+        "label": {
+          "en": "For at least",
+          "sv": "I minst"
+        },
+        "value": 3,
+        "min": 1,
+        "max": 30,
+        "units": {
+          "en": "min",
+          "sv": "min"
+        },
+        "hint": {
+          "en": "How long the speed must stay low before Congestion turns on, and back up again (5 km/h above the limit) before it turns off. Stops a single slow truck from setting it off.",
+          "sv": "Hur länge hastigheten måste vara låg innan Kö slås på, och åter högre (5 km/h över gränsen) innan den slås av. Gör att en enstaka långsam lastbil inte räknas som kö."
+        }
+      }
+    ]
+  },
+  {
+    "type": "group",
+    "label": {
+      "en": "Sensor",
+      "sv": "Givare"
+    },
+    "children": [
+      {
+        "id": "poll_minutes",
+        "type": "number",
+        "label": {
+          "en": "Update every",
+          "sv": "Uppdatera var"
+        },
+        "value": 2,
+        "min": 1,
+        "max": 30,
+        "units": {
+          "en": "min",
+          "sv": "min"
+        },
+        "hint": {
+          "en": "Trafikverket measures every minute. Uses the Trafikverket key, which has no tight limit.",
+          "sv": "Trafikverket mäter varje minut. Använder Trafikverket-nyckeln, som inte har någon snäv gräns."
+        }
+      },
+      {
+        "id": "sensor_info",
+        "type": "label",
+        "label": {
+          "en": "Measuring",
+          "sv": "Mäter"
+        },
+        "value": "–",
+        "hint": {
+          "en": "The lanes this device follows. To follow other lanes, add a new Traffic flow device.",
+          "sv": "Körfälten den här enheten följer. Vill du följa andra körfält lägger du till en ny Trafikflöde-enhet."
+        }
+      }
+    ]
+  }
+]

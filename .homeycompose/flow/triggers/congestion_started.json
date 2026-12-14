@@ -1,0 +1,46 @@
+{
+  "title": {
+    "en": "Congestion started",
+    "sv": "Kö uppstod"
+  },
+  "hint": {
+    "en": "Runs when the average speed has stayed below your congestion limit for the time set in the device settings. Example: When congestion starts on the E4 → send a push \"Queue on the E4, take the train\".",
+    "sv": "Körs när medelhastigheten har legat under din kögräns så länge som du har ställt in i enhetens inställningar. Exempel: När det blir kö på E4 → skicka en push \"Kö på E4, ta tåget\"."
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=flow"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "speed",
+      "type": "number",
+      "title": {
+        "en": "Speed (km/h)",
+        "sv": "Hastighet (km/h)"
+      },
+      "example": 32
+    },
+    {
+      "name": "flow",
+      "type": "number",
+      "title": {
+        "en": "Vehicles/h",
+        "sv": "Fordon/h"
+      },
+      "example": 1800
+    },
+    {
+      "name": "text",
+      "type": "string",
+      "title": {
+        "en": "Message",
+        "sv": "Meddelande"
+      },
+      "example": "Congestion at E4 Kista: 32 km/h"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "title": {
+    "en": "Congestion cleared",
+    "sv": "Kön släppte"
+  },
+  "hint": {
+    "en": "Runs when traffic is moving again: the speed has stayed 5 km/h above your congestion limit for the time set in the device settings. Example: When the congestion clears → send a push \"The E4 is moving again\".",
+    "sv": "Körs när trafiken rullar igen: hastigheten har legat 5 km/h över din kögräns så länge som du har ställt in i enhetens inställningar. Exempel: När kön släpper → skicka en push \"Nu rullar det på E4 igen\"."
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=flow"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "speed",
+      "type": "number",
+      "title": {
+        "en": "Speed (km/h)",
+        "sv": "Hastighet (km/h)"
+      },
+      "example": 78
+    },
+    {
+      "name": "minutes",
+      "type": "number",
+      "title": {
+        "en": "Congestion lasted (min)",
+        "sv": "Kön varade (min)"
+      },
+      "example": 25
+    },
+    {
+      "name": "text",
+      "type": "string",
+      "title": {
+        "en": "Message",
+        "sv": "Meddelande"
+      },
+      "example": "Traffic moving again at E4 Kista: 78 km/h after 25 min"
+    }
+  ]
+}

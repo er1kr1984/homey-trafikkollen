@@ -1,0 +1,32 @@
+{
+  "title": {
+    "en": "Average speed !{{is|is not}} below …",
+    "sv": "Medelhastigheten !{{är|är inte}} under …"
+  },
+  "titleFormatted": {
+    "en": "Average speed !{{is|is not}} below [[speed]] km/h",
+    "sv": "Medelhastigheten !{{är|är inte}} under [[speed]] km/h"
+  },
+  "hint": {
+    "en": "Compares the latest average speed with a number you choose. False when no vehicles were measured (for example at night). Example: if the speed is below 40 km/h → turn the hallway light red.",
+    "sv": "Jämför den senaste medelhastigheten med ett tal du väljer. Falskt när inga fordon har mätts (till exempel på natten). Exempel: om hastigheten är under 40 km/h → gör hallampan röd."
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=flow"
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "min": 0,
+      "max": 200,
+      "step": 1,
+      "placeholder": {
+        "en": "km/h",
+        "sv": "km/h"
+      }
+    }
+  ]
+}

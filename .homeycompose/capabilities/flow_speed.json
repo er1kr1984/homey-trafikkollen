@@ -1,0 +1,17 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Average speed",
+    "sv": "Medelhastighet"
+  },
+  "units": {
+    "en": "km/h",
+    "sv": "km/h"
+  },
+  "decimals": 0,
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": true,
+  "icon": "/assets/capabilities/speed.svg"
+}

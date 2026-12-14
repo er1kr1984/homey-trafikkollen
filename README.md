@@ -29,6 +29,9 @@ Problem alerts: turn them on for a commute and Homey sends a notification to you
 ### Road traffic
 Watch the roads you use: accidents, roadworks, queues and slippery-road warnings from Trafikverket, with a live traffic camera as the device image. To choose the camera from a list with photos, open the device's settings and tap Repair (that is where Homey puts the camera picker; nothing is broken).
 
+### Traffic flow
+Live speed and traffic from Trafikverket's roadside sensors, measured every minute: average speed, vehicles per hour, the slowest lane, and a Congestion alarm that turns on when the speed stays low for a few minutes (both are adjustable per device). Pick a sensor near your Homey or search for a place, then choose one direction or all lanes; a Map link shows where the sensor is. The sensors are only on big roads around Stockholm and Göteborg. Flow cards: congestion started / ended (with how long it lasted), average speed changed, there is congestion, average speed is below …
+
 ### Road ferries
 Add any of Trafikverket's road ferries (Hönö, Vaxholm, Visingsö, Gräsö and about 35 more) as a device: next departures, a reminder when it is time to leave, and alerts when the ferry is disrupted.
 
@@ -89,6 +92,10 @@ Triggers only fire during the device's active hours, once per trip, and never fo
 **Flow cards:** Get the next departure · Take a picture from a traffic camera · Get the road status · Pause / resume commute alerts · Today/tomorrow is a commute day (weekday, not a Swedish public holiday) · There is a problem on a commute · Next departure leaves within … min · The car is faster than public transport · A departure leaves in … minutes · I will be late for a commute · A commute problem is resolved · Trafiklab usage reaches … %. "A new road incident appears" now includes a picture from the nearest camera, and road devices have a "Send a test incident" card for trying out notification Flows.
 
 **Other:** commute searches look up to four hours ahead in commute hours when nothing leaves sooner, and show the next commute window's first trips outside them; car-only commutes between two addresses; widgets answer at once from cached data while fresh data is fetched in the background; the settings show this app's Trafiklab and Trafikverket requests (Trafiklab's free level allows 100,000 a month and 25 a minute).
+
+## 1.3 additions
+
+**Traffic flow** devices (see above), asked for on the forum. Trafikverket only publishes TrafficFlow for Stockholm (about 2,500 lanes) and Göteborg (about 840 lanes); the pairing screen says so when nothing is within 60 km.
 
 ## Quota
 Trafiklab Bronze: 25 calls/min, 100 000/month. One board at 2-min updates in active hours and 10-min outside is ~10-20k/month.

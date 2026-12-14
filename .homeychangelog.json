@@ -1,4 +1,8 @@
 {
+  "1.3.0": {
+    "en": "New device: Traffic flow. Live average speed, vehicles per hour and the slowest lane from Trafikverket's roadside sensors, with a Congestion alarm and Flow cards for when a queue starts and ends. The sensors are on big roads around Stockholm and Göteborg.",
+    "sv": "Ny enhet: Trafikflöde. Medelhastighet, fordon per timme och långsammaste körfält i realtid från Trafikverkets trafikgivare, med ett kölarm och Flow-kort för när en kö börjar och tar slut. Givarna finns på stora vägar runt Stockholm och Göteborg."
+  },
   "1.2.3": {
     "en": "Shorter store description, and help texts on every Flow card. Everything from 1.2.0 to 1.2.2 is included.",
     "sv": "Kortare beskrivning i butiken och hjälptexter på alla Flow-kort. Allt från 1.2.0 till 1.2.2 ingår."
